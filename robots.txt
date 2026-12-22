@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Sitemap: https://sayedalking334-ctrl.github.io/adel_yousef_library-/sitemap.xml
