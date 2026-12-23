@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>روايات القراء | مكتبة الشيخ عادل يوسف</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=20261223">
+</head>
+<body>
+
+<header class="category-hero">
+  <a href="readers.html" class="back-link">← العودة إلى القراء</a>
+  <div class="hero-mark" id="readerSymbol">۞</div>
+  <p class="category-label">روايات القرآن الكريم</p>
+  <h1 id="readerName">جاري التحميل...</h1>
+  <p id="readerDescription"></p>
+</header>
+
+<main class="container readers-container">
+  <section class="readers-intro">
+    <h2>اختر الرواية</h2>
+    <p>اختر الرواية لعرض تسجيلات الشيخ عادل يوسف رحمه الله.</p>
+  </section>
+  <div class="riwayat-grid" id="riwayatGrid"></div>
+</main>
+
+<footer class="site-footer">
+  <p>مكتبة الشيخ عادل يوسف رحمه الله</p>
+</footer>
+
+<script src="js/reading-data.js"></script>
+<script>
+const params = new URLSearchParams(location.search);
+const readerId = params.get('reader');
+
+const reader = window.READING_DATA.find(item => item.id === readerId);
+const grid = document.getElementById('riwayatGrid');
+
+if (!reader) {
+  document.getElementById('readerName').textContent = 'القارئ غير موجود';
+  document.getElementById('readerDescription').textContent = 'ارجع إلى صفحة القراء واختر قارئًا من القائمة.';
+} else {
+  document.title = reader.name + ' | مكتبة الشيخ عادل يوسف';
+  document.getElementById('readerName').textContent = reader.name;
+  document.getElementById('readerDescription').textContent = reader.description;
+  document.getElementById('readerSymbol').textContent = reader.symbol;
+
+  reader.riwayat.forEach((riwaya, index) => {
+    const card = document.createElement('a');
+    card.className = 'riwaya-card';
+    card.href = `category.html?type=${encodeURIComponent(riwaya.id)}`;
+    card.innerHTML = `
+      <span class="riwaya-number">الرواية ${index + 1}</span>
+      <span class="riwaya-symbol">۞</span>
+      <h2>${riwaya.name}</h2>
+      <span class="riwaya-arrow">استكشف التسجيلات ←</span>
+    `;
+    grid.appendChild(card);
+  });
+}
+</script>
+</body>
+</html>

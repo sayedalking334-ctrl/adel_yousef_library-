@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050817">
+  <title>القراء | مكتبة الشيخ عادل يوسف</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=20261223">
+</head>
+<body>
+
+<header class="category-hero readers-hero">
+  <a href="index.html" class="back-home">العودة للرئيسية ↩</a>
+  <div class="hero-mark">۞</div>
+  <span class="eyebrow">أئمة القراءة</span>
+  <h1>القراء الأربعة</h1>
+  <p>اختر الإمام لاستعراض الروايتين المنقولتين عنه في المكتبة</p>
+  <div class="gold-line"></div>
+</header>
+
+<main class="container readers-container">
+  <section class="readers-intro">
+    <span class="eyebrow">روايات القرآن الكريم</span>
+    <h2>اختر القارئ</h2>
+    <p>ثماني روايات موثقة ضمن أرشيف الشيخ عادل يوسف رحمه الله</p>
+  </section>
+
+  <section class="readers-grid" id="readersGrid">
+    <div class="empty-message">جاري تجهيز القراء...</div>
+  </section>
+
+  <div class="back-bottom">
+    <a href="index.html" class="hero-button">العودة إلى المكتبة الرئيسية</a>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-mark">۞</div>
+  <h2>مكتبة الشيخ عادل يوسف</h2>
+  <p>اللهم اجعل هذا العمل خالصًا لوجهك الكريم</p>
+  <div class="copyright">صدقة جارية عن الشيخ عادل يوسف رحمه الله</div>
+</footer>
+
+<script src="js/reading-data.js"></script>
+<script>
+const grid = document.getElementById('readersGrid');
+
+window.READING_DATA.forEach((reader, index) => {
+  const card = document.createElement('a');
+  card.className = 'reader-card';
+  card.href = `reader.html?reader=${encodeURIComponent(reader.id)}`;
+
+  card.innerHTML = `
+    <span class="reader-number">0${index + 1}</span>
+    <span class="reader-symbol">${reader.symbol}</span>
+    <span class="reader-label">الإمام القارئ</span>
+    <h2>${reader.name}</h2>
+    <p>${reader.description}</p>
+    <span class="reader-riwayat-count">روايتان في المكتبة</span>
+    <span class="reader-arrow">←</span>
+  `;
+
+  grid.appendChild(card);
+});
+</script>
+</body>
+</html>

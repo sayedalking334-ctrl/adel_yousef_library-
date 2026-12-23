@@ -26,8 +26,8 @@
 
     <section id="loginSection" class="panel login-panel">
       <div class="section-icon">🔐</div>
-      <h2>دخول المدير</h2>
-      <p>سجّل الدخول لإدارة تسجيلات المكتبة.</p>
+      <h2>دخول لوحة المكتبة</h2>
+      <p>سجّل الدخول لإدارة تسجيلاتك.</p>
 
       <form id="loginForm">
         <label for="email">البريد الإلكتروني</label>
@@ -38,6 +38,25 @@
 
         <button type="submit" id="loginButton">تسجيل الدخول</button>
       </form>
+
+      <div class="signup-area">
+        <h3>مشاركة تسجيلات الشيخ</h3>
+        <p>أنشئ حساب مساهم لإضافة تسجيلاتك إلى المكتبة.</p>
+
+        <form id="signupForm">
+          <label for="signupEmail">البريد الإلكتروني</label>
+          <input id="signupEmail" type="email" placeholder="بريدك الإلكتروني" required>
+
+          <label for="signupPassword">كلمة المرور</label>
+          <input id="signupPassword" type="password" placeholder="اختر كلمة مرور" minlength="6" required>
+
+          <button type="submit" id="signupButton" class="secondary-button">
+            إنشاء حساب مساهم
+          </button>
+        </form>
+
+        <p id="signupMessage" class="message"></p>
+      </div>
 
       <p id="loginMessage" class="message"></p>
     </section>
@@ -62,7 +81,22 @@
           <label for="recordCategory">القسم</label>
           <select id="recordCategory" required>
             <option value="rare">تسجيلات نادرة</option>
-            <option value="readings">قراءات مختلفة</option>
+            <optgroup label="نافع المدني">
+              <option value="qaloon">قالون عن نافع</option>
+              <option value="warsh">ورش عن نافع</option>
+            </optgroup>
+            <optgroup label="ابن كثير المكي">
+              <option value="bazzi">البزي عن ابن كثير</option>
+              <option value="qunbul">قنبل عن ابن كثير</option>
+            </optgroup>
+            <optgroup label="أبو عمرو البصري">
+              <option value="douri">الدوري عن أبي عمرو البصري</option>
+              <option value="sousi">السوسي عن أبي عمرو البصري</option>
+            </optgroup>
+            <optgroup label="عاصم الكوفي">
+              <option value="shuba">شعبة عن عاصم</option>
+              <option value="hafs">حفص عن عاصم</option>
+            </optgroup>
           </select>
 
           <label for="audioFile">ملف التسجيل MP3</label>
