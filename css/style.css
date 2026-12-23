@@ -74,13 +74,6 @@ body {
   left: -100px;
 }
 
-.hero-mark {
-  color: var(--cyan);
-  font-size: 75px;
-  line-height: 1.3;
-  text-shadow: 0 0 12px var(--cyan), 0 0 40px #278fff;
-}
-
 .hero-subtitle {
   color: #8deeff;
   font-size: 15px;
